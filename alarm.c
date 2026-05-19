@@ -69,11 +69,11 @@ main(int argc, char *argv[])
 		(void)clock_gettime(CLOCK_MONOTONIC, &cur);
 		timespecsub(&cur, &start, &elapsed);
 		timespecsub(&init, &elapsed, &display);
-		(void)printf("\r%5jd.%02ld", (intmax_t)display.tv_sec, display.tv_nsec / 10000000);
+		(void)printf("\r%5jd:%02jd:%02ld", (intmax_t)display.tv_sec / 60, (intmax_t)display.tv_sec % 60, display.tv_nsec / 10000000);
 		(void)fflush(stdout);
 		if (timespeccmp(&elapsed, &init, >=))
 		{
-			(void)puts("\r    0.00\a");
+			(void)puts("\r    0:00:00\a");
 
 			break;
 		}

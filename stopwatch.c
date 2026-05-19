@@ -45,7 +45,7 @@ main(void)
 	{
 		(void)clock_gettime(CLOCK_MONOTONIC, &cur);
 		timespecsub(&cur, &start, &normal);
-		(void)printf("\r%5jd.%02ld", (intmax_t)normal.tv_sec, normal.tv_nsec / 10000000);
+		(void)printf("\r%5jd:%02jd:%02ld", (intmax_t)normal.tv_sec / 60, (intmax_t)normal.tv_sec % 60, normal.tv_nsec / 10000000);
 		(void)fflush(stdout);
 		(void)nanosleep(&interval, NULL);
 	}

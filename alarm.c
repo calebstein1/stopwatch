@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 #include <signal.h>
 #include <time.h>
@@ -43,7 +44,10 @@ main(int argc, char *argv[])
 	struct timespec elapsed;
 	struct timespec display;
 	struct timespec interval = { .tv_nsec = 10000000 };
+	char *delim;
 	char *strend;
+	long min;
+	long sec;
 
 	(void)signal(SIGINT, sigint_handler);
 
@@ -54,8 +58,20 @@ main(int argc, char *argv[])
 		return 1;
 	}
 
-	init.tv_sec = (time_t)strtol(argv[1], &strend, 10);
-	init.tv_nsec = 0;
+	delim = strchr(argv[1], ':');
+	if (delim == NULL)
+	{
+		init.tv_sec = (time_t)strtol(argv[1], &strend, 10);
+		init.tv_nsec = 0;
+	}
+	else
+	{
+		*delim = '\0';
+		min = strtol(argv[1], NULL, 10) * 60;
+		sec = strtol(++delim, &strend, 10);
+		init.tv_sec = (time_t)(min + sec);
+		init.tv_nsec = 0;
+	}
 	if (*strend != '\0')
 	{
 		(void)fputs("Invalid alarm time\n", stderr);
